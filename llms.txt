@@ -1,6 +1,31 @@
 # AXM
 
-> AXM es un estudio independiente de ingeniería de datos y seguridad defensiva. Construye pipelines de datos, vigilancia de marca y dominios con fuentes públicas, backends y APIs en Rust y Python, y deja los equipos de una empresa con su marca y lo básico de seguridad. Es el autor de TaQ, un motor de inteligencia contextual que sigue en desarrollo y no es un servicio público.
+> AXM es una startup de Monterrey de datos y seguridad defensiva. Su producto es AXM Radar: AXM Radar cruza tu lista de proveedores contra la 69-B del SAT y la lista de sanciones y restricciones de EE. UU., revisa qué tan fácil es suplantar su correo y te dice qué revisar, con la fuente de cada alerta.
+
+## AXM Radar
+
+1. Mandas tu lista. Un CSV o Excel con razón social y, si los tienes, RFC, país y sitio web. Acepta encabezados en español.
+2. Se cruza. Por RFC, por nombre exacto y por nombre parecido, sin confundir «S.A. de C.V.» con parte del nombre. Cada coincidencia dice por qué salió.
+3. Una persona decide. Una coincidencia es una alerta para revisar, no una acusación. La marcas como revisada o descartada.
+4. Se vuelve a cruzar. Cuando las listas cambian, se cruza otra vez y solo te avisa de lo nuevo.
+
+Ya funciona:
+- Cruce contra la 69-B del SAT y la Consolidated Screening List
+- Coincidencia por RFC, nombre exacto y nombre parecido, con el motivo
+- Ciberseguridad pública del dominio de cada proveedor, de la A a la F
+- Tablero con semáforo, reporte imprimible por proveedor y alertas
+
+En construcción:
+- Noticias adversas por proveedor (en prueba)
+- Entity List de la UFLPA (trabajo forzoso)
+- Alertas por correo
+- Versión en la nube con acceso para tu equipo
+
+Piloto gratis de 30 días: Hasta 50 proveedores de tu catálogo; Resultado con semáforo y reporte por proveedor; Una llamada para revisarlo juntos; Sin contrato ni tarjeta. Después del piloto, si te sirve, hay un plan mensual según cuántos proveedores vigilas. El precio se acuerda por escrito antes de cobrar nada. AXM Radar apoya tu debida diligencia con fuentes públicas. No es asesoría legal ni sustituye tu programa de cumplimiento.
+
+## Proyectos a medida
+
+AXM también construye pipelines de datos, vigilancia de marca y dominios con fuentes públicas, backends y APIs en Rust y Python, y deja los equipos de una empresa con su marca y lo básico de seguridad. Es el autor de TaQ, un motor de inteligencia contextual que sigue en desarrollo y no es un servicio público.
 
 ## Servicios y precios (precio fijo, por escrito)
 

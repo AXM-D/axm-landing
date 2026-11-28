@@ -8,6 +8,7 @@ import {
   LINKS,
   MONTHLY,
   PROJECTS,
+  RADAR,
   SERVICES,
   SITE_URL,
   formatMoney,
@@ -17,8 +18,8 @@ import {
 /* La base sale de SITE_URL: al pasar a un dominio propio solo hay que cambiarlo allí. */
 const BASE = new URL(SITE_URL).pathname
 
-const TITLE = 'AXM | Ingeniería de datos y seguridad defensiva en Rust y Python'
-const DESCRIPTION = `Ingeniería de datos y seguridad defensiva en Rust y Python: pipelines, vigilancia de marca y dominios, backends y APIs, e identidad y seguridad en equipos. Desde ${formatMoney(minPrice('USD'), 'USD')}, precio fijo. ${FREE_CALL.label}.`
+const TITLE = 'AXM Radar | Riesgo de proveedores: lista 69-B del SAT y sanciones de EE. UU.'
+const DESCRIPTION = `${RADAR.lead} ${RADAR.pilot.title}. AXM también hace proyectos a medida de datos y seguridad defensiva desde ${formatMoney(minPrice('USD'), 'USD')}.`
 
 const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const money = (p) => `${formatMoney(p.USD, 'USD')} (${formatMoney(p.MXN, 'MXN')})`
@@ -75,11 +76,17 @@ function jsonLd() {
    React lo sustituye al arrancar. */
 function staticContent() {
   return `<div style="max-width:48rem;margin:0 auto;padding:2rem 1.25rem;font-family:system-ui,sans-serif;line-height:1.55;color:#ededed;background:#0a0a0b">
-<header><p><strong>AXM</strong>, estudio independiente</p>
-<h1>Ingeniería de datos y seguridad defensiva, sin intermediarios.</h1>
-<p>AXM construye pipelines de datos, vigilancia de marca y dominios con fuentes públicas, backends y APIs en Rust y Python, y deja los equipos de una empresa con su marca y lo básico de seguridad. Es el autor de TaQ, un motor de inteligencia contextual en desarrollo. Hablas directamente con quien diseña y escribe el código.</p>
-<p>${esc(FREE_CALL.label)}. Escribe a <a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a>.</p></header>
+<header><p><strong>${esc(RADAR.name)}</strong>, de AXM (Monterrey)</p>
+<h1>${esc(RADAR.title)}</h1>
+<p>${esc(RADAR.lead)}</p>
+<p>${esc(RADAR.pilot.title)}: ${RADAR.pilot.points.map(esc).join('; ')}. Escribe a <a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a>.</p></header>
 <main>
+<section><h2>${esc(RADAR.problem.title)}</h2><p>${esc(RADAR.problem.lead)}</p>
+${RADAR.problem.items.map((p) => `<h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>`).join('\n')}
+<h2>Cómo funciona</h2><ol>${RADAR.steps.map((s) => `<li><strong>${esc(s.t)}.</strong> ${esc(s.d)}</li>`).join('')}</ol>
+<h2>Ya funciona</h2><ul>${RADAR.today.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+<h2>En construcción</h2><ul>${RADAR.next.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+<p>${esc(RADAR.pilot.after)} ${esc(RADAR.privacy)}</p><p>${esc(RADAR.disclaimer)}</p></section>
 <section><h2>Servicios y precios</h2>
 ${SERVICES.map(
   (s) => `<article><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><p><strong>${esc(money(s.price))}</strong>, precio fijo, ${esc(s.time)}. ${esc(s.scope)}</p><p>Te llevas: ${s.gets.map(esc).join('; ')}.</p><p>Fuera del paquete, se cotiza aparte: ${esc(s.out)}</p></article>`,
@@ -98,7 +105,23 @@ ${FAQ.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n')}</section>
 function llmsTxt() {
   return `# AXM
 
-> AXM es un estudio independiente de ingeniería de datos y seguridad defensiva. Construye pipelines de datos, vigilancia de marca y dominios con fuentes públicas, backends y APIs en Rust y Python, y deja los equipos de una empresa con su marca y lo básico de seguridad. Es el autor de TaQ, un motor de inteligencia contextual que sigue en desarrollo y no es un servicio público.
+> AXM es una startup de Monterrey de datos y seguridad defensiva. Su producto es ${RADAR.name}: ${RADAR.lead}
+
+## ${RADAR.name}
+
+${RADAR.steps.map((s, i) => `${i + 1}. ${s.t}. ${s.d}`).join('\n')}
+
+Ya funciona:
+${RADAR.today.map((t) => `- ${t}`).join('\n')}
+
+En construcción:
+${RADAR.next.map((t) => `- ${t}`).join('\n')}
+
+${RADAR.pilot.title}: ${RADAR.pilot.points.join('; ')}. ${RADAR.pilot.after} ${RADAR.disclaimer}
+
+## Proyectos a medida
+
+AXM también construye pipelines de datos, vigilancia de marca y dominios con fuentes públicas, backends y APIs en Rust y Python, y deja los equipos de una empresa con su marca y lo básico de seguridad. Es el autor de TaQ, un motor de inteligencia contextual que sigue en desarrollo y no es un servicio público.
 
 ## Servicios y precios (precio fijo, por escrito)
 

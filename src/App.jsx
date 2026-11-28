@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Radar from './components/Radar'
 import FreeScan from './components/FreeScan'
 import Services from './components/Services'
 import Process from './components/Process'
@@ -14,8 +15,8 @@ import { ToastProvider } from './components/Toast'
 import { CurrencyProvider } from './components/CurrencyProvider'
 
 export default function App() {
-  // El servicio elegido en «Servicios» llega preseleccionado al email de contacto.
-  const [topic, setTopic] = useState(null)
+  // El tema elegido (el piloto de Radar o un servicio) llega preseleccionado al email de contacto.
+  const [topic, setTopic] = useState('radar')
 
   return (
     <ToastProvider>
@@ -26,6 +27,7 @@ export default function App() {
       <Navbar />
       <main id="contenido">
         <Hero />
+        <Radar />
         <FreeScan />
         <Services onPick={setTopic} />
         <Process />

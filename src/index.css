@@ -28,6 +28,7 @@
   --dim: #878b91;
   --ok: #6cc39c;
   --wait: #e2b566;
+  --bad: #f08a80;
   --on-fg: #0a0a0b;
 }
 .band-light {
@@ -41,6 +42,7 @@
   --dim: #62666b;
   --ok: #17694a;
   --wait: #7a5000;
+  --bad: #a3302a;
   --on-fg: #f0f1ef;
 }
 .band-dark,
@@ -63,6 +65,7 @@
   --color-dim: var(--dim);
   --color-ok: var(--ok);
   --color-wait: var(--wait);
+  --color-bad: var(--bad);
   --color-on-fg: var(--on-fg);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

@@ -11,7 +11,7 @@ export const CONTACT_EMAIL = 'axm.central@outlook.com'
 export const SITE_URL = 'https://axm.qd.je/'
 
 /* La misma etiqueta en la barra, el hero y la barra móvil: una acción, un nombre. */
-export const CTA_LABEL = 'Cuéntame tu proyecto'
+export const CTA_LABEL = 'Pide un piloto gratis'
 
 /* Llamada inicial sin costo. Se agenda por email. */
 export const FREE_CALL = { minutes: 30, label: 'Primera llamada de 30 minutos sin costo' }
@@ -23,49 +23,122 @@ export const LINKS = {
 }
 
 export const NAV = [
+  { label: 'Radar', href: '#radar' },
   { label: 'Gratis', href: `${SITE_URL}herramientas/` },
   { label: 'Servicios', href: '#servicios' },
-  { label: 'Proceso', href: '#proceso' },
   { label: 'TaQ', href: '#taq' },
   { label: 'Proyectos', href: '#proyectos' },
   { label: 'Preguntas', href: '#preguntas' },
 ]
 
-/* ---------- Demostración del hero: datos ficticios (dominios .example) ---------- */
-export const DEMO_SIGNALS = [
-  {
-    source: 'RSS',
-    text: 'Nuevo dominio registrado: acme-pagos.example',
-    steps: [
-      'Evento normalizado con id 3f9a…c21. Único en la ventana.',
-      'Coincide con un dominio que vigilas: acme.example.',
-      'Regla r-012 v3: posible suplantación de marca.',
-      'Hallazgo h-0481 creado.',
+/* ---------- AXM Radar: el producto ----------
+   Solo lo que el código hace hoy (TaQ, rama axm-radar, crates/radar). Lo que falta va en `next`.
+   La demostración usa proveedores ficticios y lo dice. */
+export const RADAR = {
+  name: 'AXM Radar',
+  badge: 'Piloto gratis abierto para empresas de Nuevo León',
+  title: '¿Alguno de tus proveedores ya está en una lista negra?',
+  lead: 'AXM Radar cruza tu lista de proveedores contra la 69-B del SAT y la lista de sanciones y restricciones de EE. UU., revisa qué tan fácil es suplantar su correo y te dice qué revisar, con la fuente de cada alerta.',
+  problem: {
+    title: 'Las listas cambian sin avisarte',
+    lead: 'Lo común es revisar al proveedor una vez, al darlo de alta. Las listas siguen cambiando después.',
+    items: [
+      {
+        t: 'Lista 69-B del SAT',
+        d: 'El SAT publica en el DOF a los contribuyentes que facturan operaciones simuladas. Si un proveedor queda como definitivo, sus facturas te pueden dejar de servir para deducir.',
+        href: 'https://www.gob.mx/sat/acciones-y-programas/notificacion-a-contribuyentes-con-operaciones-presuntamente-inexistentes-y-listados-definitivos-333336',
+      },
+      {
+        t: 'Consolidated Screening List de EE. UU.',
+        d: 'Reúne listas de restricciones del gobierno de EE. UU., entre ellas la SDN de OFAC y la Entity List. Si exportas, tu cliente espera que tus proveedores no estén ahí.',
+        href: 'https://www.trade.gov/consolidated-screening-list',
+      },
+      {
+        t: 'El correo del proveedor',
+        d: 'Si su dominio no tiene SPF ni DMARC, es más fácil mandarte una factura o un cambio de cuenta bancaria falsos a su nombre.',
+      },
     ],
   },
-  {
-    source: 'Bluesky',
-    text: 'Publicación: «Soporte oficial de Acme, escríbenos aquí»',
-    steps: [
-      'Evento normalizado con id b71e…09d. Cursor guardado.',
-      'Menciona una marca que vigilas: Acme.',
-      'Regla r-007 v5: cuenta que se presenta como soporte oficial.',
-      'Hallazgo h-0482 creado.',
+  steps: [
+    { t: 'Mandas tu lista', d: 'Un CSV o Excel con razón social y, si los tienes, RFC, país y sitio web. Acepta encabezados en español.' },
+    { t: 'Se cruza', d: 'Por RFC, por nombre exacto y por nombre parecido, sin confundir «S.A. de C.V.» con parte del nombre. Cada coincidencia dice por qué salió.' },
+    { t: 'Una persona decide', d: 'Una coincidencia es una alerta para revisar, no una acusación. La marcas como revisada o descartada.' },
+    { t: 'Se vuelve a cruzar', d: 'Cuando las listas cambian, se cruza otra vez y solo te avisa de lo nuevo.' },
+  ],
+  today: [
+    'Cruce contra la 69-B del SAT y la Consolidated Screening List',
+    'Coincidencia por RFC, nombre exacto y nombre parecido, con el motivo',
+    'Ciberseguridad pública del dominio de cada proveedor, de la A a la F',
+    'Tablero con semáforo, reporte imprimible por proveedor y alertas',
+  ],
+  next: [
+    'Noticias adversas por proveedor (en prueba)',
+    'Entity List de la UFLPA (trabajo forzoso)',
+    'Alertas por correo',
+    'Versión en la nube con acceso para tu equipo',
+  ],
+  pilot: {
+    title: 'Piloto gratis de 30 días',
+    points: [
+      'Hasta 50 proveedores de tu catálogo',
+      'Resultado con semáforo y reporte por proveedor',
+      'Una llamada para revisarlo juntos',
+      'Sin contrato ni tarjeta',
     ],
+    after: 'Después del piloto, si te sirve, hay un plan mensual según cuántos proveedores vigilas. El precio se acuerda por escrito antes de cobrar nada.',
+  },
+  privacy: 'Tu lista se usa solo para tu piloto, no se comparte y se borra cuando lo pidas.',
+  disclaimer: 'AXM Radar apoya tu debida diligencia con fuentes públicas. No es asesoría legal ni sustituye tu programa de cumplimiento.',
+}
+
+/* Proveedores ficticios para la demostración del hero. Los motivos imitan lo que muestra AXM Radar. */
+export const RADAR_DEMO = [
+  {
+    name: 'Maquinados Ficticios del Norte',
+    light: 'rojo',
+    score: 95,
+    reason: 'Su RFC aparece en la 69-B del SAT como definitivo.',
+    source: 'SAT 69-B',
+    match: 'Por RFC',
+    todo: 'Revisa si deduces facturas suyas y consúltalo con tu contador.',
   },
   {
-    source: 'Wikimedia',
-    text: 'Edición en el artículo «Acme (empresa)»',
-    steps: [
-      'Evento normalizado con id 5c02…e7a. Único en la ventana.',
-      'Coincide con una organización que vigilas: Acme.',
-      'Regla r-019 v1: cambio en los datos de contacto.',
-      'Hallazgo h-0483 creado.',
-    ],
+    name: 'Transportes Ejemplo de Apodaca',
+    light: 'amarillo',
+    score: 60,
+    reason: 'Su RFC aparece en la 69-B como presunto: el SAT todavía no resuelve.',
+    source: 'SAT 69-B',
+    match: 'Por RFC',
+    todo: 'Pregúntale si ya presentó su aclaración y revisa el siguiente listado.',
+  },
+  {
+    name: 'Empaques Demo Monterrey',
+    light: 'amarillo',
+    score: 45,
+    reason: 'Su dominio no tiene SPF ni DMARC: calificación F.',
+    source: 'Ciberseguridad del dominio',
+    match: 'Por dominio',
+    todo: 'Confirma por teléfono cualquier cambio de cuenta bancaria que te pida por correo.',
+  },
+  {
+    name: 'Resinas Prueba del Bajío',
+    light: 'verde',
+    score: 15,
+    reason: 'Estuvo en la 69-B y quedó desvirtuado.',
+    source: 'SAT 69-B',
+    match: 'Por RFC',
+    todo: 'Nada pendiente. Queda en el historial.',
+  },
+  {
+    name: 'Herrajes Ilustrativos',
+    light: 'verde',
+    score: 0,
+    reason: 'Sin coincidencias en la 69-B ni en la Consolidated Screening List.',
+    source: 'Cruce completo',
+    match: null,
+    todo: 'Nada pendiente.',
   },
 ]
-
-export const DEMO_STAGES = ['Ingerir', 'Contextualizar', 'Inferir', 'Coordinar', 'Aprender']
 
 /* ---------- Servicio gratuito ---------- */
 export const SCAN = {
@@ -275,7 +348,19 @@ export const PRINCIPLES = [
 export const FAQ = [
   {
     q: '¿Qué es AXM?',
-    a: 'AXM es un estudio independiente de ingeniería de datos y seguridad defensiva. Construye pipelines de datos, vigilancia de marca y dominios con fuentes públicas, backends y APIs en Rust y Python, y deja los equipos de una empresa con su marca y lo básico de seguridad. Es el autor de TaQ, un motor de inteligencia contextual que sigue en desarrollo.',
+    a: 'AXM es una startup de Monterrey de datos y seguridad defensiva. Su producto es AXM Radar, que vigila si los proveedores de una empresa aparecen en la lista 69-B del SAT o en las listas de sanciones y restricciones de EE. UU. También hace proyectos a medida (pipelines de datos, vigilancia de marca, backends en Rust y Python) y es el autor de TaQ, un motor de inteligencia contextual en desarrollo.',
+  },
+  {
+    q: '¿AXM Radar ya funciona?',
+    a: 'La parte central sí: cruce contra la 69-B del SAT y la Consolidated Screening List por RFC y por nombre, calificación de ciberseguridad del dominio, tablero y reporte por proveedor. Todavía no hay clientes que paguen; por eso el piloto es gratis. Las noticias adversas, la lista UFLPA y las alertas por correo siguen en construcción.',
+  },
+  {
+    q: '¿Una coincidencia significa que mi proveedor es culpable?',
+    a: 'No. Una coincidencia por nombre parecido puede ser otra empresa. AXM Radar dice si salió por RFC, por nombre exacto o por nombre parecido, enlaza la fuente oficial y deja que una persona decida. No es asesoría legal.',
+  },
+  {
+    q: '¿Qué pasa con la lista de proveedores que mando?',
+    a: 'Se usa solo para tu piloto, no se comparte y se borra cuando lo pidas. Se cruza contra fuentes públicas: la 69-B del SAT, la Consolidated Screening List de EE. UU. y el DNS público del dominio de cada proveedor.',
   },
   {
     q: '¿Con quién voy a hablar?',
@@ -320,7 +405,7 @@ export const FAQ = [
 ]
 
 /* Temas para preparar el email de contacto */
-export const TOPICS = [...SERVICES.map((s) => ({ id: s.id, label: s.title })), { id: 'otro', label: 'Otra cosa' }]
+export const TOPICS = [{ id: 'radar', label: 'Piloto de AXM Radar' }, ...SERVICES.map((s) => ({ id: s.id, label: s.title })), { id: 'otro', label: 'Otra cosa' }]
 
 /* ---------- Precios ---------- */
 export const CURRENCIES = ['USD', 'MXN']

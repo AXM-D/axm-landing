@@ -4,6 +4,23 @@ import { CONTACT_EMAIL, FREE_CALL, LINKS, SERVICES, TOPICS, formatMoney } from '
 import { useCurrency } from './currency-context'
 
 function mailto(topic, currency) {
+  if (topic === 'radar') {
+    const body = [
+      'Hola AXM:',
+      '',
+      'Me interesa el piloto gratis de AXM Radar.',
+      '',
+      'Empresa y ciudad:',
+      '',
+      'Cuántos proveedores tenemos (aprox.):',
+      '',
+      '¿Exportan a EE. UU.? sí / no',
+      '',
+      'Qué nos preocupa más (69-B, sanciones de EE. UU., correo falso, otro):',
+      '',
+    ].join('\n')
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Piloto de AXM Radar')}&body=${encodeURIComponent(body)}`
+  }
   const t = TOPICS.find((x) => x.id === topic)
   const service = SERVICES.find((x) => x.id === topic)
   const label = service ? `${service.title} (${formatMoney(service.price[currency], currency)})` : t && t.id !== 'otro' ? t.label : ''
@@ -19,7 +36,7 @@ export default function Contact({ topic, onTopic }) {
       <div className="wrap">
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
           <div>
-            <h2 className="display text-[2.35rem] sm:text-6xl">Cuéntame tu proyecto</h2>
+            <h2 className="display text-[2.35rem] sm:text-6xl">Pide tu piloto o cuéntame tu proyecto</h2>
             <p className="mt-6 max-w-md text-[1.0625rem] leading-relaxed text-muted sm:text-lg">
               Elige el tema y se abre un email ya preparado. Lo leo yo y te respondo yo. {FREE_CALL.label}.
             </p>
